@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dimsum Mentai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #7b2cbf;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #7b2cbf;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background-color: #5a189a;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      color: black;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: green;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Maukah kamu membelikan ku dimsum mentai</h1>
+    <button id="yesBtn">Ya</button>
+    <button id="noBtn">Nda Mau</button>
+    <div id="message">terimakasihh 😊</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // tombol "Ya"
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+
+    // fungsi pindah posisi random
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // saat kursor mendekat
+    noBtn.addEventListener("mouseover", moveButton);
+
+    // tambahan: saat hampir diklik (touch / mobile)
+    noBtn.addEventListener("touchstart", moveButton);
+  </script>
+
+</body>
+</html>
